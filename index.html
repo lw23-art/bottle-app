@@ -1,0 +1,21 @@
+from telegram import InlineKeyboardButton
+from telegram import InlineKeyboardMarkup
+from telegram import WebAppInfo
+
+WEBAPP_URL = "https://ТВОЙ_НИК.github.io/bottle-app/"
+
+
+def app_menu():
+    btn = InlineKeyboardButton(
+        "Открыть бутылочку",
+        web_app=WebAppInfo(url=WEBAPP_URL),
+    )
+    return InlineKeyboardMarkup([[btn]])
+
+
+async def app_cmd(update, context):
+    remember_player(update, context)
+    await update.message.reply_text(
+        "Жми кнопку и играй!",
+        reply_markup=app_menu(),
+    )
